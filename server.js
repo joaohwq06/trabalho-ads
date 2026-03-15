@@ -8,36 +8,42 @@ app.use(express.urlencoded({extended:true}))
 let fornecedores = []
 
 app.get("/", function(req,res){
-    res.sendFile(path.join(__dirname,"paginas/inicio.html"))
+res.sendFile(path.join(__dirname,"paginas/inicio.html"))
 })
 
-app.get("/login", function(req,res){
-    res.sendFile(path.join(__dirname,"paginas/login.html"))
+
+// página login
+app.get("/login", function (req, res) {
+    res.sendFile(path.join(__dirname, "paginas/login.html"))
 })
 
-app.get("/fornecedor", function(req,res){
-    res.sendFile(path.join(__dirname,"paginas/fornecedor.html"))
+// página fornecedor
+app.get("/fornecedor", function (req, res) {
+    res.sendFile(path.join(__dirname, "paginas/fornecedor.html"))
 })
 
-app.get("/logout", function(req,res){
-    res.send("Logout feito com sucesso <br><a href='/'>Voltar</a>")
+// logout
+app.get("/logout", function (req, res) {
+    res.send("<h2>Logout feito com sucesso</h2><br><a href='/'>Voltar</a>")
 })
 
-app.post("/login", function(req,res){
+// login
+app.post("/login", function (req, res) {
 
     let usuario = req.body.usuario
     let senha = req.body.senha
 
-    if(usuario == "admin" && senha == "123"){
-        res.send("Login OK <br><a href='/'>Voltar</a>")
+    if (usuario == "admin" && senha == "123") {
+        res.send("<h2>Login realizado com sucesso</h2><br><a href='/'>Voltar</a>")
     }
-    else{
-        res.send("Login inválido <br><a href='/login'>Tentar novamente</a>")
+    else {
+        res.send("<h2>Usuário ou senha inválidos</h2><br><a href='/login'>Tentar novamente</a>")
     }
 
 })
 
-app.post("/cadastrarFornecedor", function(req,res){
+// cadastro fornecedor
+app.post("/cadastrarFornecedor", function (req, res) {
 
     let cnpj = req.body.cnpj
     let razao = req.body.razao
@@ -49,47 +55,47 @@ app.post("/cadastrarFornecedor", function(req,res){
     let email = req.body.email
     let telefone = req.body.telefone
 
-    if(cnpj == ""){
+    if (cnpj == "") {
         res.send("Preencha o CNPJ <br><a href='/fornecedor'>Voltar</a>")
         return
     }
 
-    if(razao == ""){
+    if (razao == "") {
         res.send("Preencha a Razão Social <br><a href='/fornecedor'>Voltar</a>")
         return
     }
 
-    if(fantasia == ""){
+    if (fantasia == "") {
         res.send("Preencha o Nome Fantasia <br><a href='/fornecedor'>Voltar</a>")
         return
     }
 
-    if(endereco == ""){
+    if (endereco == "") {
         res.send("Preencha o Endereço <br><a href='/fornecedor'>Voltar</a>")
         return
     }
 
-    if(cidade == ""){
+    if (cidade == "") {
         res.send("Preencha a Cidade <br><a href='/fornecedor'>Voltar</a>")
         return
     }
 
-    if(uf == ""){
+    if (uf == "") {
         res.send("Preencha o UF <br><a href='/fornecedor'>Voltar</a>")
         return
     }
 
-    if(cep == ""){
+    if (cep == "") {
         res.send("Preencha o CEP <br><a href='/fornecedor'>Voltar</a>")
         return
     }
 
-    if(email == ""){
+    if (email == "") {
         res.send("Preencha o Email <br><a href='/fornecedor'>Voltar</a>")
         return
     }
 
-    if(telefone == ""){
+    if (telefone == "") {
         res.send("Preencha o Telefone <br><a href='/fornecedor'>Voltar</a>")
         return
     }
@@ -102,10 +108,10 @@ app.post("/cadastrarFornecedor", function(req,res){
 
     fornecedores.push(fornecedor)
 
-    let texto = "Fornecedor cadastrado <br><br>"
-    texto += "Lista de fornecedores:<br>"
+    let texto = "<h2>Fornecedor cadastrado</h2>"
+    texto += "<h3>Lista de fornecedores:</h3>"
 
-    for(let i=0;i<fornecedores.length;i++){
+    for (let i = 0; i < fornecedores.length; i++) {
         texto += fornecedores[i].razao + "<br>"
     }
 
@@ -115,6 +121,6 @@ app.post("/cadastrarFornecedor", function(req,res){
 
 })
 
-app.listen(3000,function(){
-    console.log("Servidor rodando")
+app.listen(3000, function () {
+    console.log("Servidor rodando na porta 3000")
 })
